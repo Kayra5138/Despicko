@@ -105,8 +105,8 @@ PlasmoidItem {
     }
 
     Component.onCompleted: {
+        // Don't assign pos here: that would break its binding to targetIndex.
         syncToKWin();
-        pos = targetIndex;
         animationsReady = true;
     }
 
