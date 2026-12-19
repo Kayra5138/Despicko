@@ -5,12 +5,13 @@ Pure QML: no C++, nothing to compile, so it keeps working across Plasma updates.
 
 - One dot per desktop. The active desktop is a wider pill that slides smoothly
   to the new desktop when you switch.
-- Optional styles: desktop numbers or desktop names, with the same sliding pill behind the label.
+- Optional styles: dots only (the active dot grows and takes the color), desktop numbers,
+  or desktop names with the same sliding pill behind the label.
 - Click a dot to switch, scroll to cycle (wraparound follows KWin's setting or can be forced on or off).
 - Tooltip shows the desktop name.
 - Colors come from your theme: the accent color by default, the selection color,
   or the panel text color (monochrome, matches white or black icon themes).
-- Adjustable inactive dot opacity, dot size, pill length, spacing and animation duration.
+- Adjustable inactive dot opacity, dot size, active dot size, pill length, spacing and animation duration.
 - Works on horizontal and vertical panels.
 
 ## Install

@@ -17,7 +17,10 @@ PlasmoidItem {
 
     readonly property bool vertical: Plasmoid.formFactor === PlasmaCore.Types.Vertical
     readonly property int indicatorStyle: Plasmoid.configuration.indicatorStyle
-    readonly property bool textMode: indicatorStyle !== 0
+    // 0 = dots and a sliding pill, 1 = numbers, 2 = names, 3 = dots only (active one larger)
+    readonly property bool pillMode: indicatorStyle === 0
+    readonly property bool dotsMode: indicatorStyle === 3
+    readonly property bool textMode: indicatorStyle === 1 || indicatorStyle === 2
     readonly property int count: desktopInfo.numberOfDesktops
 
     // 0 = accent (focus) color, 1 = selection (highlight) color,
@@ -30,6 +33,7 @@ PlasmoidItem {
     readonly property color pillTextColor: monochrome ? Kirigami.Theme.backgroundColor
         : Kirigami.Theme.highlightedTextColor
 
+    readonly property real activeDotSize: Math.max(dotSize, Plasmoid.configuration.activeDotSize)
     readonly property real dotOpacity: Plasmoid.configuration.dotOpacity / 100
 
     readonly property real dotSize: Plasmoid.configuration.dotSize
@@ -120,6 +124,8 @@ PlasmoidItem {
 
     readonly property real contentLength: textMode
         ? textRow.implicitLength
+        : dotsMode
+        ? count * activeDotSize + Math.max(0, count - 1) * spacing
         : count * dotSize + (pillLength - dotSize) + Math.max(0, count - 1) * spacing
     readonly property real margin: Kirigami.Units.smallSpacing
 
@@ -161,7 +167,7 @@ PlasmoidItem {
 
             // ---- Pill style ----
             Repeater {
-                model: root.textMode ? 0 : root.count
+                model: root.pillMode ? root.count : 0
                 delegate: Slot {
                     required property int index
                     readonly property real a: root.activeness(index)
@@ -187,7 +193,7 @@ PlasmoidItem {
             }
 
             Rectangle {
-                visible: !root.textMode && root.count > 0
+                visible: root.pillMode && root.count > 0
                 readonly property real start: root.pos * (root.dotSize + root.spacing)
                 x: root.vertical ? (strip.width - width) / 2 : start
                 y: root.vertical ? start : (strip.height - height) / 2
@@ -195,6 +201,35 @@ PlasmoidItem {
                 height: root.vertical ? root.pillLength : root.dotSize
                 radius: root.dotSize / 2
                 color: root.pillColor
+            }
+
+            // ---- Dots-only style: every slot is as wide as the active dot, so
+            // nothing shifts; the dots just grow, shrink and recolor in place.
+            Repeater {
+                model: root.dotsMode ? root.count : 0
+                delegate: Slot {
+                    id: dotSlot
+                    required property int index
+                    readonly property real a: root.activeness(index)
+                    // Animated separately so it doesn't fight the per-frame activeness.
+                    property real hover: containsMouse ? 1 : 0
+                    Behavior on hover { NumberAnimation { duration: Kirigami.Units.shortDuration } }
+
+                    desktopIndex: index
+                    along: index * (root.activeDotSize + root.spacing) - root.spacing / 2
+                    alongLength: root.activeDotSize + root.spacing
+
+                    Rectangle {
+                        readonly property real size: root.dotSize + (root.activeDotSize - root.dotSize) * dotSlot.a
+                        readonly property real baseOpacity: root.dotOpacity + (1 - root.dotOpacity) * dotSlot.hover / 2
+                        anchors.centerIn: parent
+                        width: size
+                        height: size
+                        radius: size / 2
+                        color: Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.textColor, root.pillColor, dotSlot.a)
+                        opacity: baseOpacity + (1 - baseOpacity) * dotSlot.a
+                    }
+                }
             }
 
             // ---- Number / name styles ----

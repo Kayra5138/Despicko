@@ -14,6 +14,7 @@ KCM.SimpleKCM {
     property alias cfg_pillColor: colorCombo.currentIndex
     property alias cfg_dotSize: dotSizeSpin.value
     property alias cfg_dotOpacity: dotOpacitySpin.value
+    property alias cfg_activeDotSize: activeDotSizeSpin.value
     property alias cfg_pillLength: pillLengthSpin.value
     property alias cfg_spacing: spacingSpin.value
     property alias cfg_wrapMode: wrapCombo.currentIndex
@@ -23,7 +24,7 @@ KCM.SimpleKCM {
         QQC2.ComboBox {
             id: styleCombo
             Kirigami.FormData.label: i18n("Indicator:")
-            model: [i18n("Dots and pill"), i18n("Desktop numbers"), i18n("Desktop names")]
+            model: [i18n("Dots and pill"), i18n("Desktop numbers"), i18n("Desktop names"), i18n("Dots (active larger)")]
         }
 
         QQC2.ComboBox {
@@ -35,7 +36,7 @@ KCM.SimpleKCM {
         QQC2.SpinBox {
             id: dotSizeSpin
             Kirigami.FormData.label: i18n("Dot size:")
-            enabled: styleCombo.currentIndex === 0
+            enabled: styleCombo.currentIndex === 0 || styleCombo.currentIndex === 3
             from: 3
             to: 32
             textFromValue: (value, locale) => i18n("%1 px", value)
@@ -45,11 +46,21 @@ KCM.SimpleKCM {
         QQC2.SpinBox {
             id: dotOpacitySpin
             Kirigami.FormData.label: i18n("Inactive dot opacity:")
-            enabled: styleCombo.currentIndex === 0
+            enabled: styleCombo.currentIndex === 0 || styleCombo.currentIndex === 3
             from: 10
             to: 100
             stepSize: 5
             textFromValue: (value, locale) => i18n("%1%", value)
+            valueFromText: (text, locale) => parseInt(text)
+        }
+
+        QQC2.SpinBox {
+            id: activeDotSizeSpin
+            Kirigami.FormData.label: i18n("Active dot size:")
+            enabled: styleCombo.currentIndex === 3
+            from: dotSizeSpin.value
+            to: 48
+            textFromValue: (value, locale) => i18n("%1 px", value)
             valueFromText: (text, locale) => parseInt(text)
         }
 
