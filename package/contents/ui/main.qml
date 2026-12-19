@@ -30,6 +30,8 @@ PlasmoidItem {
     readonly property color pillTextColor: monochrome ? Kirigami.Theme.backgroundColor
         : Kirigami.Theme.highlightedTextColor
 
+    readonly property real dotOpacity: Plasmoid.configuration.dotOpacity / 100
+
     readonly property real dotSize: Plasmoid.configuration.dotSize
     readonly property real pillLength: Math.max(dotSize, Plasmoid.configuration.pillLength)
     readonly property real spacing: Plasmoid.configuration.spacing
@@ -177,7 +179,8 @@ PlasmoidItem {
                         height: root.dotSize
                         radius: root.dotSize / 2
                         color: Kirigami.Theme.textColor
-                        opacity: parent.containsMouse ? 0.7 : 0.35
+                        // Hover brightens the dot halfway towards fully opaque.
+                        opacity: parent.containsMouse ? (1 + root.dotOpacity) / 2 : root.dotOpacity
                         Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
                     }
                 }

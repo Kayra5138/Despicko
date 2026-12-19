@@ -15,6 +15,10 @@
     <entry name="dotSize" type="Int">
       <default>8</default>
     </entry>
+    <!-- Opacity of inactive dots, percent -->
+    <entry name="dotOpacity" type="Int">
+      <default>35</default>
+    </entry>
     <entry name="pillLength" type="Int">
       <default>22</default>
     </entry>

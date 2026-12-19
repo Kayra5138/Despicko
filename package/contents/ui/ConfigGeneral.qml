@@ -13,6 +13,7 @@ KCM.SimpleKCM {
     property alias cfg_indicatorStyle: styleCombo.currentIndex
     property alias cfg_pillColor: colorCombo.currentIndex
     property alias cfg_dotSize: dotSizeSpin.value
+    property alias cfg_dotOpacity: dotOpacitySpin.value
     property alias cfg_pillLength: pillLengthSpin.value
     property alias cfg_spacing: spacingSpin.value
     property alias cfg_wrapMode: wrapCombo.currentIndex
@@ -38,6 +39,17 @@ KCM.SimpleKCM {
             from: 3
             to: 32
             textFromValue: (value, locale) => i18n("%1 px", value)
+            valueFromText: (text, locale) => parseInt(text)
+        }
+
+        QQC2.SpinBox {
+            id: dotOpacitySpin
+            Kirigami.FormData.label: i18n("Inactive dot opacity:")
+            enabled: styleCombo.currentIndex === 0
+            from: 10
+            to: 100
+            stepSize: 5
+            textFromValue: (value, locale) => i18n("%1%", value)
             valueFromText: (text, locale) => parseInt(text)
         }
 
