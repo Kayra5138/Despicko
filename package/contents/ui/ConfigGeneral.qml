@@ -28,7 +28,7 @@ KCM.SimpleKCM {
         QQC2.ComboBox {
             id: colorCombo
             Kirigami.FormData.label: i18n("Active color:")
-            model: [i18n("Accent color"), i18n("Selection color")]
+            model: [i18n("Accent color"), i18n("Selection color"), i18n("Panel text color")]
         }
 
         QQC2.SpinBox {

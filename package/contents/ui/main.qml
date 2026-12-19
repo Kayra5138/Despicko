@@ -20,9 +20,15 @@ PlasmoidItem {
     readonly property bool textMode: indicatorStyle !== 0
     readonly property int count: desktopInfo.numberOfDesktops
 
-    // 0 = accent (focus) color, 1 = selection (highlight) color; both from the theme.
-    readonly property color pillColor: Plasmoid.configuration.pillColor === 1
-        ? Kirigami.Theme.highlightColor : Kirigami.Theme.focusColor
+    // 0 = accent (focus) color, 1 = selection (highlight) color,
+    // 2 = panel text color (monochrome, matches white/black icon themes). All from the theme.
+    readonly property bool monochrome: Plasmoid.configuration.pillColor === 2
+    readonly property color pillColor: monochrome ? Kirigami.Theme.textColor
+        : Plasmoid.configuration.pillColor === 1 ? Kirigami.Theme.highlightColor
+        : Kirigami.Theme.focusColor
+    // Label color on top of the pill in number/name styles.
+    readonly property color pillTextColor: monochrome ? Kirigami.Theme.backgroundColor
+        : Kirigami.Theme.highlightedTextColor
 
     readonly property real dotSize: Plasmoid.configuration.dotSize
     readonly property real pillLength: Math.max(dotSize, Plasmoid.configuration.pillLength)
@@ -268,7 +274,7 @@ PlasmoidItem {
                             text: textSlot.labelText
                             textFormat: Text.PlainText
                             color: Kirigami.ColorUtils.linearInterpolation(
-                                Kirigami.Theme.textColor, Kirigami.Theme.highlightedTextColor,
+                                Kirigami.Theme.textColor, root.pillTextColor,
                                 root.activeness(textSlot.index))
                             opacity: textSlot.containsMouse || root.activeness(textSlot.index) > 0.5 ? 1 : 0.75
                         }

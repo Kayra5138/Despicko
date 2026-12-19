@@ -8,7 +8,7 @@
     <entry name="indicatorStyle" type="Int">
       <default>0</default>
     </entry>
-    <!-- 0 = accent color, 1 = selection color -->
+    <!-- 0 = accent color, 1 = selection color, 2 = panel text color -->
     <entry name="pillColor" type="Int">
       <default>0</default>
     </entry>
