@@ -9,9 +9,14 @@ Pure QML: no C++, nothing to compile, so it keeps working across Plasma updates.
   or desktop names with the same sliding pill behind the label.
 - Click a dot to switch, scroll to cycle (wraparound follows KWin's setting or can be forced on or off).
 - Tooltip shows the desktop name.
-- Colors come from your theme: the accent color by default, the selection color,
-  or the panel text color (monochrome, matches white or black icon themes).
-- Adjustable inactive dot opacity, dot size, active dot size, pill length, spacing and animation duration.
+- Current and other desktops are styled separately: each takes the theme's accent,
+  selection or panel text color (so it follows theme changes), or a custom color from a
+  color picker, plus its own opacity.
+- Filled or outline dots, adjustable corner roundness, dot size, active dot size,
+  pill length and spacing.
+- Smooth, bouncy or linear motion with adjustable duration.
+- Optional: invert scrolling, open Overview or Grid View when clicking the current
+  desktop, hide when there is only one desktop.
 - Works on horizontal and vertical panels.
 
 ## Install
